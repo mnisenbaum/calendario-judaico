@@ -171,6 +171,12 @@ describe('@luach/calendar-core — Validação Haláchica e Técnica', () => {
     expect(tehillim.portionPt).toContain('150');
     expect(tehillim.portionPt).toContain('dia 30');
 
+    // Rambam 1 e 3 capítulos traduzidos/transliterados para português (Hilchot...)
+    const rambam3 = luach.studies.find((s) => s.id === 'rambam3')!;
+    const rambam1 = luach.studies.find((s) => s.id === 'rambam1')!;
+    expect(rambam3.portionPt).toMatch(/Hilchot|Mitzvot|Introdução|Visão Geral|Seder/);
+    expect(rambam1.portionPt).toMatch(/Hilchot|Mitzvot|Introdução|Visão Geral|Seder/);
+
     // Hayom Yom em ano não-bissexto (5786) durante Adar combina Adar I e Adar II
     const adar10_5786 = convertHebrewToGregorian(5786, months.ADAR_I, 10, false);
     const adarLuach = getDailyLuach(adar10_5786.gregorian.isoDate, spSettings);

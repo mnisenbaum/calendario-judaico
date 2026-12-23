@@ -13,7 +13,7 @@ import {
   tanyaYomiSefariaRef,
 } from '@hebcal/learning';
 import { getLeyningForParsha } from '@hebcal/leyning';
-import { translateParasha } from '@luach/i18n';
+import { translateParasha, translateRambamTreatise } from '@luach/i18n';
 import type { DailyStudyItem } from '../types/index.js';
 import { getHayomYomReference } from '../chabad/hayomYom.js';
 
@@ -168,12 +168,29 @@ export function computeDailyStudies(
   // 5. RAMBAM 3 CAPÍTULOS
   const r3 = dailyRambam3(hd);
   const r3Ev = new DailyRambam3Event(hd, r3);
+  const r3Groups: Array<{ namePt: string; chapters: Array<string | number> }> = [];
+  for (const item of r3) {
+    const namePt = translateRambamTreatise(item.name);
+    const last = r3Groups[r3Groups.length - 1];
+    if (last && last.namePt === namePt) {
+      last.chapters.push(item.perek);
+    } else {
+      r3Groups.push({ namePt, chapters: [item.perek] });
+    }
+  }
+  const r3PortionPt = r3Groups
+    .map((g) => {
+      if (g.chapters.length === 1) return `${g.namePt}, Cap. ${g.chapters[0]}`;
+      return `${g.namePt}, Caps. ${g.chapters[0]}–${g.chapters[g.chapters.length - 1]}`;
+    })
+    .join('; ');
+
   studies.push({
     id: 'rambam3',
     group: 'rambam',
     titlePt: 'Rambam — 3 Capítulos',
     titleHe: 'רַמְבַּ״ם ג׳ פְּרָקִים',
-    portionPt: r3Ev.render('en'),
+    portionPt: r3PortionPt,
     portionHe: r3Ev.render('he'),
     links: [
       { label: 'Chabad.org', url: chabadDailyUrl },
@@ -184,12 +201,13 @@ export function computeDailyStudies(
   // 6. RAMBAM 1 CAPÍTULO
   const r1 = dailyRambam1(hd);
   const r1Ev = new DailyRambamEvent(hd, r1);
+  const r1NamePt = translateRambamTreatise(r1.name);
   studies.push({
     id: 'rambam1',
     group: 'rambam',
     titlePt: 'Rambam — 1 Capítulo',
     titleHe: 'רַמְבַּ״ם פֶּרֶק אֶחָד',
-    portionPt: r1Ev.render('en'),
+    portionPt: `${r1NamePt}, Cap. ${r1.perek}`,
     portionHe: r1Ev.render('he'),
     links: [
       { label: 'Chabad.org', url: chabadDailyUrl },
