@@ -1,0 +1,47 @@
+name: Build & Deploy Hostinger (Estático)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: luach-chabad-dist
+          path: apps/web/dist
+
+  deploy-hostinger:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    # Só executa o deploy automático quando os secrets da Hostinger estiverem configurados no GitHub
+    if: ${{ vars.HOSTINGER_DEPLOY_ENABLED == 'true' }}
+    steps:
+      - name: Download dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: luach-chabad-dist
+          path: dist
+      - name: Deploy via FTPS para Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ secrets.HOSTINGER_FTP_SERVER_DIR }}
+          protocol: ftps

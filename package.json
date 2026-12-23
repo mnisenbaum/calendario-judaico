@@ -1,0 +1,21 @@
+{
+  "name": "luach-chabad",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Calendário Judaico (Luach Chabad) — PWA offline-first com motor haláchico compartilhável",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@luach/web",
+    "build": "npm run build --workspace=@luach/design-tokens && npm run build --workspace=@luach/i18n && npm run build --workspace=@luach/calendar-core && npm run build --workspace=@luach/web",
+    "test": "npm run test --workspace=@luach/calendar-core",
+    "typecheck": "npm run typecheck --workspace=@luach/design-tokens && npm run typecheck --workspace=@luach/i18n && npm run typecheck --workspace=@luach/calendar-core && npm run typecheck --workspace=@luach/web",
+    "preview": "npm run preview --workspace=@luach/web"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

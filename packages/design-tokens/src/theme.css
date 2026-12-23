@@ -1,0 +1,54 @@
+:root {
+  --bg-primary: #F5F2EB;
+  --bg-secondary: #E5DED1;
+  --bg-surface: #FAF8F4;
+  --bg-surface-elevated: #FFFFFF;
+  --border-subtle: #DDD5C7;
+
+  --color-primary: #4F6D7A;
+  --color-primary-hover: #3F5A66;
+  --color-primary-soft: #E4ECEF;
+
+  --color-accent: #DDA15E;
+  --color-accent-hover: #C98B45;
+  --color-accent-soft: #F8ECD9;
+
+  --text-primary: #2E3335;
+  --text-secondary: #5E6467;
+  --text-muted: #7D8487;
+
+  --color-success: #4B7B5C;
+  --color-warning: #B57428;
+
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-he-serif: 'Frank Ruhl Libre', 'SBL Hebrew', 'Times New Roman', serif;
+  --font-he-sans: 'Heebo', 'Assistant', Arial, sans-serif;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg-primary: #161B1E;
+  --bg-secondary: #1F262A;
+  --bg-surface: #222A2F;
+  --bg-surface-elevated: #2A343A;
+  --border-subtle: #344047;
+
+  --color-primary: #86AAB8;
+  --color-primary-hover: #9BBAC6;
+  --color-primary-soft: #25353C;
+
+  --color-accent: #E3AD6D;
+  --color-accent-hover: #EDBE85;
+  --color-accent-soft: #3A2E20;
+
+  --text-primary: #F0ECE4;
+  --text-secondary: #B5BDBF;
+  --text-muted: #889296;
+
+  --color-success: #6FA382;
+  --color-warning: #E3AD6D;
+
+  color-scheme: dark;
+}

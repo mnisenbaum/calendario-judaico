@@ -1,0 +1,200 @@
+export interface BilingualLabel {
+  pt: string;
+  he: string;
+}
+
+export const HEBREW_MONTHS: Record<string, BilingualLabel> = {
+  Nisan: { pt: 'Nissan', he: 'נִיסָן' },
+  Iyyar: { pt: 'Iyar', he: 'אִיָּר' },
+  Sivan: { pt: 'Sivan', he: 'סִיוָן' },
+  Tamuz: { pt: 'Tamuz', he: 'תַּמּוּז' },
+  Av: { pt: 'Av', he: 'אָב' },
+  Elul: { pt: 'Elul', he: 'אֱלוּל' },
+  Tishrei: { pt: 'Tishrei', he: 'תִּשְׁרֵי' },
+  Cheshvan: { pt: 'Cheshvan', he: 'חֶשְׁוָן' },
+  Kislev: { pt: 'Kislev', he: 'כִּסְלֵו' },
+  Tevet: { pt: 'Tevet', he: 'טֵבֵת' },
+  "Sh'vat": { pt: 'Shvat', he: 'שְׁבָט' },
+  Adar: { pt: 'Adar', he: 'אֲדָר' },
+  'Adar I': { pt: 'Adar I', he: 'אֲדָר א׳' },
+  'Adar II': { pt: 'Adar II', he: 'אֲדָר ב׳' },
+};
+
+export const WEEKDAYS: Record<number, BilingualLabel & { shortPt: string }> = {
+  0: { pt: 'Domingo', shortPt: 'Dom', he: 'יום ראשון' },
+  1: { pt: 'Segunda-feira', shortPt: 'Seg', he: 'יום שני' },
+  2: { pt: 'Terça-feira', shortPt: 'Ter', he: 'יום שלישי' },
+  3: { pt: 'Quarta-feira', shortPt: 'Qua', he: 'יום רביעי' },
+  4: { pt: 'Quinta-feira', shortPt: 'Qui', he: 'יום חמישי' },
+  5: { pt: 'Sexta-feira', shortPt: 'Sex', he: 'יום שישי' },
+  6: { pt: 'Shabat', shortPt: 'Shab', he: 'שבת קודש' },
+};
+
+export const PARASHOT: Record<string, BilingualLabel> = {
+  Bereshit: { pt: 'Bereshit', he: 'בְּרֵאשִׁית' },
+  Noach: { pt: 'Noach', he: 'נֹחַ' },
+  'Lech-Lecha': { pt: 'Lech Lechá', he: 'לֶךְ־לְךָ' },
+  Vayera: { pt: 'Vayerá', he: 'וַיֵּרָא' },
+  'Chayei Sara': { pt: 'Chayei Sará', he: 'חַיֵּי שָׂרָה' },
+  Toldot: { pt: 'Toldot', he: 'תּוֹלְדֹת' },
+  Vayetzei: { pt: 'Vayetzê', he: 'וַיֵּצֵא' },
+  Vayishlach: { pt: 'Vayishlach', he: 'וַיִּשְׁלַח' },
+  Vayeshev: { pt: 'Vayeshev', he: 'וַיֵּשֶׁב' },
+  Miketz: { pt: 'Miketz', he: 'מִקֵּץ' },
+  Vayigash: { pt: 'Vayigash', he: 'וַיִּגַּשׁ' },
+  Vayechi: { pt: 'Vayechi', he: 'וַיְחִי' },
+  Shemot: { pt: 'Shemot', he: 'שְׁמוֹת' },
+  Vaera: { pt: 'Vaerá', he: 'וָאֵרָא' },
+  Bo: { pt: 'Bo', he: 'בֹּא' },
+  Beshalach: { pt: 'Beshalach', he: 'בְּשַׁלַּח' },
+  Yitro: { pt: 'Yitro', he: 'יִתְרוֹ' },
+  Mishpatim: { pt: 'Mishpatim', he: 'מִשְׁפָּטִים' },
+  Terumah: { pt: 'Terumá', he: 'תְּרוּמָה' },
+  Tetzaveh: { pt: 'Tetzavê', he: 'תְּצַוֶּה' },
+  'Ki Tisa': { pt: 'Ki Tissá', he: 'כִּי תִשָּׂא' },
+  Vayakhel: { pt: 'Vayakhel', he: 'וַיַּקְהֵל' },
+  Pekudei: { pt: 'Pekudei', he: 'פְקוּדֵי' },
+  Vayikra: { pt: 'Vayikrá', he: 'וַיִּקְרָא' },
+  Tzav: { pt: 'Tzav', he: 'צַו' },
+  Shmini: { pt: 'Shmini', he: 'שְּׁמִינִי' },
+  Tazria: { pt: 'Tazria', he: 'תַזְרִיעַ' },
+  Metzora: { pt: 'Metzorá', he: 'מְּצֹרָע' },
+  'Achrei Mot': { pt: 'Acharei Mot', he: 'אַחֲרֵי מוֹת' },
+  Kedoshim: { pt: 'Kedoshim', he: 'קְדֹשִׁים' },
+  Emor: { pt: 'Emor', he: 'אֱמֹר' },
+  Behar: { pt: 'Behar', he: 'בְּהַר' },
+  Bechukotai: { pt: 'Bechukotai', he: 'בְּחֻקֹּתַי' },
+  Bamidbar: { pt: 'Bamidbar', he: 'בְּמִדְבַּר' },
+  Nasso: { pt: 'Nassô', he: 'נָשֹׂא' },
+  "Beha'alotcha": { pt: 'Behaalotechá', he: 'בְּהַעֲלֹתְךָ' },
+  "Sh'lach": { pt: 'Shelach', he: 'שְׁלַח־לְךָ' },
+  Korach: { pt: 'Korach', he: 'קֹרַח' },
+  Chukat: { pt: 'Chukat', he: 'חֻקַּת' },
+  Balak: { pt: 'Balak', he: 'בָּלָק' },
+  Pinchas: { pt: 'Pinchas', he: 'פִּינְחָס' },
+  Matot: { pt: 'Matot', he: 'מַּטּוֹת' },
+  Masei: { pt: 'Massei', he: 'מַסְעֵי' },
+  Devarim: { pt: 'Devarim', he: 'דְּבָרִים' },
+  Vaetchanan: { pt: 'Vaetchanan', he: 'וָאֶתְחַנַּן' },
+  Eikev: { pt: 'Ekev', he: 'עֵקֶב' },
+  "Re'eh": { pt: 'Reê', he: 'רְאֵה' },
+  Shoftim: { pt: 'Shoftim', he: 'שֹׁפְטִים' },
+  'Ki Teitzei': { pt: 'Ki Tetzê', he: 'כִּי־תֵצֵא' },
+  'Ki Tavo': { pt: 'Ki Tavô', he: 'כִּי־תָבוֹא' },
+  Nitzavim: { pt: 'Nitzavim', he: 'נִצָּבִים' },
+  Vayeilech: { pt: 'Vayelech', he: 'וַיֵּלֶךְ' },
+  "Ha'azinu": { pt: 'Haazinu', he: 'הַאֲזִינוּ' },
+  'Vezot Haberakhah': { pt: 'Vezot HaBerachá', he: 'וְזֹאת הַבְּרָכָה' },
+};
+
+export const ZMAN_LABELS: Record<
+  string,
+  BilingualLabel & { descriptionPt: string }
+> = {
+  alot: {
+    pt: 'Alot HaShachar',
+    he: 'עֲלוֹת הַשַּׁחַר',
+    descriptionPt: 'Alvorada (Alter Rebbe / 16,9°)',
+  },
+  misheyakir: {
+    pt: 'Misheyakir',
+    he: 'מִשֶּׁיַּכִּיר',
+    descriptionPt: 'Horário mais cedo para Talit e Tefilin',
+  },
+  netz: {
+    pt: 'Netz HaChamá',
+    he: 'נֵץ הַחַמָּה',
+    descriptionPt: 'Nascer do sol (nível do mar)',
+  },
+  sofZmanShma: {
+    pt: 'Sof Zman Kriat Shemá',
+    he: 'סוֹף זְמַן קְרִיאַת שְׁמַע',
+    descriptionPt: 'Horário limite para leitura do Shemá da manhã',
+  },
+  sofZmanTfila: {
+    pt: 'Sof Zman Tefilá',
+    he: 'סוֹף זְמַן תְּפִלָּה',
+    descriptionPt: 'Horário limite para a Amidá de Shacharit',
+  },
+  chatzot: {
+    pt: 'Chatzot HaYom',
+    he: 'חֲצוֹת הַיּוֹם',
+    descriptionPt: 'Meio-dia haláchico',
+  },
+  minchaGedola: {
+    pt: 'Minchá Gedolá',
+    he: 'מִנְחָה גְּדוֹלָה',
+    descriptionPt: 'Horário mais cedo para rezar Minchá',
+  },
+  minchaKetana: {
+    pt: 'Minchá Ketaná',
+    he: 'מִנְחָה קְטַנָּה',
+    descriptionPt: 'Minchá Menor (9,5 horas haláchicas)',
+  },
+  plagHaMincha: {
+    pt: 'Plag HaMinchá',
+    he: 'פְּלַג הַמִּנְחָה',
+    descriptionPt: '1,25 hora haláchica antes do pôr do sol',
+  },
+  candleLighting: {
+    pt: 'Hadlakat Nerot',
+    he: 'הַדְלָקַת נֵרוֹת',
+    descriptionPt: 'Acendimento de velas de Shabat / Yom Tov',
+  },
+  shkia: {
+    pt: 'Shkiat HaChamá',
+    he: 'שְׁקִיעַת הַחַמָּה',
+    descriptionPt: 'Pôr do sol (nível do mar)',
+  },
+  tzeit: {
+    pt: 'Tzeit HaKochavim',
+    he: 'צֵאת הַכּוֹכָבִים',
+    descriptionPt: 'Aparecimento das estrelas (Baal HaTanya / 6°)',
+  },
+  tzeitShabat: {
+    pt: 'Saída de Shabat / Yom Tov',
+    he: 'צֵאת הַשַּׁבָּת / יוֹם טוֹב',
+    descriptionPt: 'Três estrelas pequenas (8,5° — padrão Chabad)',
+  },
+  rabbeinuTam: {
+    pt: 'Rabbeinu Tam',
+    he: 'רַבֵּנוּ תָּם',
+    descriptionPt: '72 minutos após o pôr do sol (referência)',
+  },
+  chatzotHaLaila: {
+    pt: 'Chatzot HaLaila',
+    he: 'חֲצוֹת הַלַּיְלָה',
+    descriptionPt: 'Meia-noite haláchica',
+  },
+};
+
+export function translateParasha(englishName: string): BilingualLabel {
+  // Handle combined parashot such as "Vayakhel-Pekudei" or "Achrei Mot-Kedoshim"
+  if (PARASHOT[englishName]) {
+    return PARASHOT[englishName];
+  }
+  const parts = englishName.split('-');
+  if (parts.length === 2 && PARASHOT[parts[0]] && PARASHOT[parts[1]]) {
+    return {
+      pt: `${PARASHOT[parts[0]].pt}–${PARASHOT[parts[1]].pt}`,
+      he: `${PARASHOT[parts[0]].he}־${PARASHOT[parts[1]].he}`,
+    };
+  }
+  // Try splitting on "Achrei Mot-Kedoshim" style where first part has a space
+  for (const key1 of Object.keys(PARASHOT)) {
+    if (englishName.startsWith(`${key1}-`)) {
+      const rest = englishName.slice(key1.length + 1);
+      if (PARASHOT[rest]) {
+        return {
+          pt: `${PARASHOT[key1].pt}–${PARASHOT[rest].pt}`,
+          he: `${PARASHOT[key1].he}־${PARASHOT[rest].he}`,
+        };
+      }
+    }
+  }
+  return { pt: englishName, he: englishName };
+}
+
+export function translateHebrewMonth(hebcalMonthName: string): BilingualLabel {
+  return HEBREW_MONTHS[hebcalMonthName] ?? { pt: hebcalMonthName, he: hebcalMonthName };
+}

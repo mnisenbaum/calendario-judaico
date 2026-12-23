@@ -1,0 +1,29 @@
+{
+  "name": "@luach/calendar-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@hebcal/core": "^6.17.2",
+    "@hebcal/learning": "^6.13.2",
+    "@hebcal/leyning": "^10.1.1",
+    "@luach/i18n": "*",
+    "kosher-zmanim": "^0.10.1",
+    "luxon": "^3.6.1"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.6.2"
+  }
+}

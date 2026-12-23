@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@luach/design-tokens/theme.css";
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-hebrew-serif {
+  font-family: var(--font-he-serif);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.font-hebrew-sans {
+  font-family: var(--font-he-sans);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial surface helpers */
+.luach-card {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(46, 51, 53, 0.04);
+}
+
+.luach-card-soft {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+}
+
+.luach-section-band {
+  background-color: var(--bg-secondary);
+}
