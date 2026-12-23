@@ -171,11 +171,39 @@ describe('@luach/calendar-core — Validação Haláchica e Técnica', () => {
     expect(tehillim.portionPt).toContain('150');
     expect(tehillim.portionPt).toContain('dia 30');
 
-    // Rambam 1 e 3 capítulos traduzidos/transliterados para português (Hilchot...)
+    // Rambam 1 e 3 capítulos traduzidos/transliterados para português (Hilchot...) e links diretos Beit Chabad
     const rambam3 = luach.studies.find((s) => s.id === 'rambam3')!;
     const rambam1 = luach.studies.find((s) => s.id === 'rambam1')!;
+    const tanya = luach.studies.find((s) => s.id === 'tanya')!;
+    const hayomYomStudy = luach.studies.find((s) => s.id === 'hayomYom')!;
+    const seferHaMitzvotStudy = luach.studies.find((s) => s.id === 'seferHaMitzvot')!;
+
     expect(rambam3.portionPt).toMatch(/Hilchot|Mitzvot|Introdução|Visão Geral|Seder/);
     expect(rambam1.portionPt).toMatch(/Hilchot|Mitzvot|Introdução|Visão Geral|Seder/);
+    expect(tehillim.links[0]).toEqual({
+      label: 'Beit Chabad (PT)',
+      url: 'https://pt.chabad.org/dailystudy/tehillim_cdo/jewish/Tehillim-Salmos.htm',
+    });
+    expect(tanya.links[0]).toEqual({
+      label: 'Beit Chabad (PT)',
+      url: 'https://pt.chabad.org/dailystudy/tanya.htm',
+    });
+    expect(hayomYomStudy.links[0]).toEqual({
+      label: 'Chabad.org',
+      url: 'https://www.chabad.org/dailystudy/hayomyom.htm',
+    });
+    expect(rambam3.links[0]).toEqual({
+      label: 'Beit Chabad (PT)',
+      url: 'https://pt.chabad.org/dailystudy/rambam.htm',
+    });
+    expect(rambam1.links[0]).toEqual({
+      label: 'Beit Chabad (PT)',
+      url: 'https://pt.chabad.org/dailystudy/rambam.htm',
+    });
+    expect(seferHaMitzvotStudy.links[0]).toEqual({
+      label: 'Chabad.org',
+      url: 'https://www.chabad.org/dailystudy/seferhamitzvos.aspx',
+    });
 
     // Hayom Yom em ano não-bissexto (5786) durante Adar combina Adar I e Adar II
     const adar10_5786 = convertHebrewToGregorian(5786, months.ADAR_I, 10, false);

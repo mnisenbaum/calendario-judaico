@@ -56,7 +56,13 @@ export function computeDailyStudies(
 ): DailyStudyItem[] {
   const studies: DailyStudyItem[] = [];
   const chabadDailyUrl = buildChabadOrgDailyUrl(isoDate);
-  const beisChabadUrl = 'https://pt.chabad.org/dailystudy/default_cdo/jewish/Estudo-Dirio.htm';
+  const beitChabadDailyUrl = 'https://pt.chabad.org/dailystudy/default_cdo/jewish/Estudo-Dirio.htm';
+  const beitChabadTehillimUrl =
+    'https://pt.chabad.org/dailystudy/tehillim_cdo/jewish/Tehillim-Salmos.htm';
+  const beitChabadTanyaUrl = 'https://pt.chabad.org/dailystudy/tanya.htm';
+  const beitChabadRambamUrl = 'https://pt.chabad.org/dailystudy/rambam.htm';
+  const chabadHayomYomUrl = 'https://www.chabad.org/dailystudy/hayomyom.htm';
+  const chabadSeferHaMitzvotUrl = 'https://www.chabad.org/dailystudy/seferhamitzvos.aspx';
 
   // 1. CHUMASH (7 Aliyot diárias: Domingo=1 .. Shabat=7)
   const sedra = getSedra(hd.getFullYear(), inIsrael);
@@ -97,7 +103,7 @@ export function computeDailyStudies(
     portionPt: chumashPortionPt,
     portionHe: chumashPortionHe,
     links: [
-      { label: 'Beis Chabad (PT)', url: beisChabadUrl },
+      { label: 'Beit Chabad (PT)', url: beitChabadDailyUrl },
       { label: 'Chabad.org', url: chabadDailyUrl },
       { label: 'Sefaria', url: chumashSefariaUrl },
     ],
@@ -120,7 +126,7 @@ export function computeDailyStudies(
       : psalmsPt,
     portionHe: psalmsEv.render('he'),
     links: [
-      { label: 'Beis Chabad (PT)', url: beisChabadUrl },
+      { label: 'Beit Chabad (PT)', url: beitChabadTehillimUrl },
       { label: 'Sefaria', url: `https://www.sefaria.org/Psalms.${pStart}` },
     ],
   });
@@ -139,7 +145,7 @@ export function computeDailyStudies(
       portionPt: `${bookPt}, Cap. ${tanya.chap}${tanya.verse ? ` (trecho ${tanya.verse})` : ''}`,
       portionHe: tanyaEv.render('he'),
       links: [
-        { label: 'Beis Chabad (PT)', url: beisChabadUrl },
+        { label: 'Beit Chabad (PT)', url: beitChabadTanyaUrl },
         { label: 'Chabad.org', url: chabadDailyUrl },
         ...(sefariaRef
           ? [{ label: 'Sefaria', url: `https://www.sefaria.org/${encodeURIComponent(sefariaRef)}` }]
@@ -160,8 +166,8 @@ export function computeDailyStudies(
       : hayomYom.portionPt,
     portionHe: hayomYom.portionHe,
     links: [
-      { label: 'Beis Chabad (PT)', url: beisChabadUrl },
-      { label: 'Chabad.org', url: chabadDailyUrl },
+      { label: 'Chabad.org', url: chabadHayomYomUrl },
+      { label: 'Beit Chabad (PT)', url: beitChabadDailyUrl },
     ],
   });
 
@@ -193,6 +199,7 @@ export function computeDailyStudies(
     portionPt: r3PortionPt,
     portionHe: r3Ev.render('he'),
     links: [
+      { label: 'Beit Chabad (PT)', url: beitChabadRambamUrl },
       { label: 'Chabad.org', url: chabadDailyUrl },
       { label: 'Sefaria', url: 'https://www.sefaria.org/texts/Halakhah/Mishneh%20Torah' },
     ],
@@ -210,6 +217,7 @@ export function computeDailyStudies(
     portionPt: `${r1NamePt}, Cap. ${r1.perek}`,
     portionHe: r1Ev.render('he'),
     links: [
+      { label: 'Beit Chabad (PT)', url: beitChabadRambamUrl },
       { label: 'Chabad.org', url: chabadDailyUrl },
       { label: 'Sefaria', url: 'https://www.sefaria.org/texts/Halakhah/Mishneh%20Torah' },
     ],
@@ -233,7 +241,7 @@ export function computeDailyStudies(
     portionPt: smPt,
     portionHe: `יוֹם ${sm.day}`,
     links: [
-      { label: 'Chabad.org', url: chabadDailyUrl },
+      { label: 'Chabad.org', url: chabadSeferHaMitzvotUrl },
       { label: 'Sefaria', url: 'https://www.sefaria.org/Sefer_HaMitzvot' },
     ],
   });
