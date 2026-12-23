@@ -2,6 +2,7 @@
   "name": "luach-chabad",
   "version": "0.1.0",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "description": "Calendário Judaico (Luach Chabad) — PWA offline-first com motor haláchico compartilhável",
   "workspaces": [
     "packages/*",
