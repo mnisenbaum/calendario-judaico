@@ -259,4 +259,22 @@ describe('@luach/calendar-core — Validação Haláchica e Técnica', () => {
     const cloned = JSON.parse(JSON.stringify(luach));
     expect(cloned).toEqual(luach);
   });
+
+  it('suporta datas históricas anteriores a 1984 (ex.: 14/03/1966) sem erro no Rambam Diário', () => {
+    const luach1966 = getDailyLuach('1966-03-14', spSettings);
+    expect(luach1966.hebrew.day).toBe(22);
+    expect(luach1966.hebrew.monthNamePt).toBe('Adar');
+    expect(luach1966.hebrew.year).toBe(5726);
+    expect(luach1966.zmanim.length).toBeGreaterThan(8);
+    expect(luach1966.studies.some((s) => s.id === 'chumash')).toBe(true);
+    expect(luach1966.studies.some((s) => s.id === 'tehillim')).toBe(true);
+    expect(luach1966.studies.some((s) => s.id === 'tanya')).toBe(true);
+    expect(luach1966.studies.some((s) => s.id === 'hayomYom')).toBe(true);
+    // Rambam diário só foi instituído em 29/04/1984
+    expect(luach1966.studies.some((s) => s.group === 'rambam')).toBe(false);
+
+    // Data bem antiga também não deve lançar exceção
+    const luach1900 = getDailyLuach('1900-01-01', spSettings);
+    expect(luach1900.hebrew.year).toBe(5660);
+  });
 });

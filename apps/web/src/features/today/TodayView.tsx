@@ -740,11 +740,26 @@ export function TodayView({
               <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                 Rambam Diário (Mishnê Torá e Sefer HaMitzvot)
               </h3>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {rambamStudies.map((item) => (
-                  <StudyCard key={item.id} item={item} />
-                ))}
-              </div>
+              {rambamStudies.length > 0 ? (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {rambamStudies.map((item) => (
+                    <StudyCard key={item.id} item={item} />
+                  ))}
+                </div>
+              ) : (
+                <div
+                  className="rounded-xl p-4 text-xs leading-relaxed"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    border: '1px solid var(--border-subtle)',
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  O ciclo do <strong>Rambam Diário</strong> (3 capítulos, 1 capítulo e Sefer
+                  HaMitzvot) foi instituído pelo Rebe em <strong>29 de abril de 1984</strong> (27 de
+                  Nissan de 5744) e, portanto, não possui porção para datas anteriores.
+                </div>
+              )}
             </div>
           </div>
         </div>

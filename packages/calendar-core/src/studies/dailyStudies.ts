@@ -110,48 +110,56 @@ export function computeDailyStudies(
   });
 
   // 2. TEHILLIM (ciclo mensal — une dias 29 e 30 no dia 29 em meses de 29 dias)
-  const psalmsRange = dailyPsalms(hd);
-  const psalmsEv = new PsalmsEvent(hd, psalmsRange);
-  const [pStart, pEnd] = psalmsRange;
-  const psalmsPt =
-    pStart === pEnd ? `Salmo ${pStart}` : `Salmos ${pStart}–${pEnd}`;
-  const is29DayCombined = hd.getDate() === 29 && hd.daysInMonth() === 29;
-  studies.push({
-    id: 'tehillim',
-    group: 'chitas',
-    titlePt: 'Tehillim (Salmos)',
-    titleHe: 'תְּהִלִּים',
-    portionPt: is29DayCombined
-      ? `${psalmsPt} (inclui porção do dia 30)`
-      : psalmsPt,
-    portionHe: psalmsEv.render('he'),
-    links: [
-      { label: 'Beit Chabad (PT)', url: beitChabadTehillimUrl },
-      { label: 'Sefaria', url: `https://www.sefaria.org/Psalms.${pStart}` },
-    ],
-  });
-
-  // 3. TANYA (ciclo anual 19 Kislev -> 19 Kislev)
-  const tanya = tanyaYomi(hd);
-  if (tanya) {
-    const tanyaEv = new TanyaYomiEvent(hd, tanya);
-    const bookPt = TANYA_BOOKS_PT[tanya.book] ?? tanya.book;
-    const sefariaRef = tanyaYomiSefariaRef(tanya);
+  try {
+    const psalmsRange = dailyPsalms(hd);
+    const psalmsEv = new PsalmsEvent(hd, psalmsRange);
+    const [pStart, pEnd] = psalmsRange;
+    const psalmsPt =
+      pStart === pEnd ? `Salmo ${pStart}` : `Salmos ${pStart}–${pEnd}`;
+    const is29DayCombined = hd.getDate() === 29 && hd.daysInMonth() === 29;
     studies.push({
-      id: 'tanya',
+      id: 'tehillim',
       group: 'chitas',
-      titlePt: 'Tanya Diário',
-      titleHe: 'תַּנְיָא יוֹמִי',
-      portionPt: `${bookPt}, Cap. ${tanya.chap}${tanya.verse ? ` (trecho ${tanya.verse})` : ''}`,
-      portionHe: tanyaEv.render('he'),
+      titlePt: 'Tehillim (Salmos)',
+      titleHe: 'תְּהִלִּים',
+      portionPt: is29DayCombined
+        ? `${psalmsPt} (inclui porção do dia 30)`
+        : psalmsPt,
+      portionHe: psalmsEv.render('he'),
       links: [
-        { label: 'Beit Chabad (PT)', url: beitChabadTanyaUrl },
-        { label: 'Chabad.org', url: chabadDailyUrl },
-        ...(sefariaRef
-          ? [{ label: 'Sefaria', url: `https://www.sefaria.org/${encodeURIComponent(sefariaRef)}` }]
-          : []),
+        { label: 'Beit Chabad (PT)', url: beitChabadTehillimUrl },
+        { label: 'Sefaria', url: `https://www.sefaria.org/Psalms.${pStart}` },
       ],
     });
+  } catch {
+    // Data fora do intervalo suportado pelo ciclo
+  }
+
+  // 3. TANYA (ciclo anual 19 Kislev -> 19 Kislev)
+  try {
+    const tanya = tanyaYomi(hd);
+    if (tanya) {
+      const tanyaEv = new TanyaYomiEvent(hd, tanya);
+      const bookPt = TANYA_BOOKS_PT[tanya.book] ?? tanya.book;
+      const sefariaRef = tanyaYomiSefariaRef(tanya);
+      studies.push({
+        id: 'tanya',
+        group: 'chitas',
+        titlePt: 'Tanya Diário',
+        titleHe: 'תַּנְיָא יוֹמִי',
+        portionPt: `${bookPt}, Cap. ${tanya.chap}${tanya.verse ? ` (trecho ${tanya.verse})` : ''}`,
+        portionHe: tanyaEv.render('he'),
+        links: [
+          { label: 'Beit Chabad (PT)', url: beitChabadTanyaUrl },
+          { label: 'Chabad.org', url: chabadDailyUrl },
+          ...(sefariaRef
+            ? [{ label: 'Sefaria', url: `https://www.sefaria.org/${encodeURIComponent(sefariaRef)}` }]
+            : []),
+        ],
+      });
+    }
+  } catch {
+    // Data fora do intervalo suportado pelo ciclo
   }
 
   // 4. HAYOM YOM
@@ -171,80 +179,92 @@ export function computeDailyStudies(
     ],
   });
 
-  // 5. RAMBAM 3 CAPÍTULOS
-  const r3 = dailyRambam3(hd);
-  const r3Ev = new DailyRambam3Event(hd, r3);
-  const r3Groups: Array<{ namePt: string; chapters: Array<string | number> }> = [];
-  for (const item of r3) {
-    const namePt = translateRambamTreatise(item.name);
-    const last = r3Groups[r3Groups.length - 1];
-    if (last && last.namePt === namePt) {
-      last.chapters.push(item.perek);
-    } else {
-      r3Groups.push({ namePt, chapters: [item.perek] });
+  // 5. RAMBAM 3 CAPÍTULOS (ciclo instituído pelo Rebe em 29/04/1984 — 27 Nissan 5744)
+  try {
+    const r3 = dailyRambam3(hd);
+    const r3Ev = new DailyRambam3Event(hd, r3);
+    const r3Groups: Array<{ namePt: string; chapters: Array<string | number> }> = [];
+    for (const item of r3) {
+      const namePt = translateRambamTreatise(item.name);
+      const last = r3Groups[r3Groups.length - 1];
+      if (last && last.namePt === namePt) {
+        last.chapters.push(item.perek);
+      } else {
+        r3Groups.push({ namePt, chapters: [item.perek] });
+      }
     }
+    const r3PortionPt = r3Groups
+      .map((g) => {
+        if (g.chapters.length === 1) return `${g.namePt}, Cap. ${g.chapters[0]}`;
+        return `${g.namePt}, Caps. ${g.chapters[0]}–${g.chapters[g.chapters.length - 1]}`;
+      })
+      .join('; ');
+
+    studies.push({
+      id: 'rambam3',
+      group: 'rambam',
+      titlePt: 'Rambam — 3 Capítulos',
+      titleHe: 'רַמְבַּ״ם ג׳ פְּרָקִים',
+      portionPt: r3PortionPt,
+      portionHe: r3Ev.render('he'),
+      links: [
+        { label: 'Beit Chabad (PT)', url: beitChabadRambamUrl },
+        { label: 'Chabad.org', url: chabadDailyUrl },
+        { label: 'Sefaria', url: 'https://www.sefaria.org/texts/Halakhah/Mishneh%20Torah' },
+      ],
+    });
+  } catch {
+    // Ciclo de Rambam 3 capítulos só existe a partir de 29/04/1984
   }
-  const r3PortionPt = r3Groups
-    .map((g) => {
-      if (g.chapters.length === 1) return `${g.namePt}, Cap. ${g.chapters[0]}`;
-      return `${g.namePt}, Caps. ${g.chapters[0]}–${g.chapters[g.chapters.length - 1]}`;
-    })
-    .join('; ');
 
-  studies.push({
-    id: 'rambam3',
-    group: 'rambam',
-    titlePt: 'Rambam — 3 Capítulos',
-    titleHe: 'רַמְבַּ״ם ג׳ פְּרָקִים',
-    portionPt: r3PortionPt,
-    portionHe: r3Ev.render('he'),
-    links: [
-      { label: 'Beit Chabad (PT)', url: beitChabadRambamUrl },
-      { label: 'Chabad.org', url: chabadDailyUrl },
-      { label: 'Sefaria', url: 'https://www.sefaria.org/texts/Halakhah/Mishneh%20Torah' },
-    ],
-  });
+  // 6. RAMBAM 1 CAPÍTULO (ciclo instituído em 29/04/1984)
+  try {
+    const r1 = dailyRambam1(hd);
+    const r1Ev = new DailyRambamEvent(hd, r1);
+    const r1NamePt = translateRambamTreatise(r1.name);
+    studies.push({
+      id: 'rambam1',
+      group: 'rambam',
+      titlePt: 'Rambam — 1 Capítulo',
+      titleHe: 'רַמְבַּ״ם פֶּרֶק אֶחָד',
+      portionPt: `${r1NamePt}, Cap. ${r1.perek}`,
+      portionHe: r1Ev.render('he'),
+      links: [
+        { label: 'Beit Chabad (PT)', url: beitChabadRambamUrl },
+        { label: 'Chabad.org', url: chabadDailyUrl },
+        { label: 'Sefaria', url: 'https://www.sefaria.org/texts/Halakhah/Mishneh%20Torah' },
+      ],
+    });
+  } catch {
+    // Ciclo de Rambam 1 capítulo só existe a partir de 29/04/1984
+  }
 
-  // 6. RAMBAM 1 CAPÍTULO
-  const r1 = dailyRambam1(hd);
-  const r1Ev = new DailyRambamEvent(hd, r1);
-  const r1NamePt = translateRambamTreatise(r1.name);
-  studies.push({
-    id: 'rambam1',
-    group: 'rambam',
-    titlePt: 'Rambam — 1 Capítulo',
-    titleHe: 'רַמְבַּ״ם פֶּרֶק אֶחָד',
-    portionPt: `${r1NamePt}, Cap. ${r1.perek}`,
-    portionHe: r1Ev.render('he'),
-    links: [
-      { label: 'Beit Chabad (PT)', url: beitChabadRambamUrl },
-      { label: 'Chabad.org', url: chabadDailyUrl },
-      { label: 'Sefaria', url: 'https://www.sefaria.org/texts/Halakhah/Mishneh%20Torah' },
-    ],
-  });
-
-  // 7. SEFER HAMITZVOT
-  const sm = seferHaMitzvot(hd);
-  const smEv = new SeferHaMitzvotEvent(hd, sm);
-  const smPt = smEv
-    .render('en')
-    .replace('Day ', 'Dia ')
-    .replace('Positive Commandment', 'Mitzvá Positiva')
-    .replace('Negative Commandment', 'Mitzvá Negativa')
-    .replace('Positive Commandments', 'Mitzvot Positivas')
-    .replace('Negative Commandments', 'Mitzvot Negativas');
-  studies.push({
-    id: 'seferHaMitzvot',
-    group: 'rambam',
-    titlePt: 'Sefer HaMitzvot',
-    titleHe: 'סֵפֶר הַמִּצְווֹת',
-    portionPt: smPt,
-    portionHe: `יוֹם ${sm.day}`,
-    links: [
-      { label: 'Chabad.org', url: chabadSeferHaMitzvotUrl },
-      { label: 'Sefaria', url: 'https://www.sefaria.org/Sefer_HaMitzvot' },
-    ],
-  });
+  // 7. SEFER HAMITZVOT (ciclo instituído em 29/04/1984)
+  try {
+    const sm = seferHaMitzvot(hd);
+    const smEv = new SeferHaMitzvotEvent(hd, sm);
+    const smPt = smEv
+      .render('en')
+      .replace('Day ', 'Dia ')
+      .replace('Positive Commandment', 'Mitzvá Positiva')
+      .replace('Negative Commandment', 'Mitzvá Negativa')
+      .replace('Positive Commandments', 'Mitzvot Positivas')
+      .replace('Negative Commandments', 'Mitzvot Negativas');
+    studies.push({
+      id: 'seferHaMitzvot',
+      group: 'rambam',
+      titlePt: 'Sefer HaMitzvot',
+      titleHe: 'סֵפֶר הַמִּצְווֹת',
+      portionPt: smPt,
+      portionHe: `יוֹם ${sm.day}`,
+      links: [
+        { label: 'Chabad.org', url: chabadSeferHaMitzvotUrl },
+        { label: 'Sefaria', url: 'https://www.sefaria.org/Sefer_HaMitzvot' },
+      ],
+    });
+  } catch {
+    // Ciclo de Sefer HaMitzvot só existe a partir de 29/04/1984
+  }
 
   return studies;
 }
