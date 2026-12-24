@@ -10,6 +10,20 @@ interface CalendarViewProps {
 }
 
 const WEEKDAY_HEADERS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Shab'];
+const SHORT_CIVIL_MONTHS = [
+  'jan',
+  'fev',
+  'mar',
+  'abr',
+  'mai',
+  'jun',
+  'jul',
+  'ago',
+  'set',
+  'out',
+  'nov',
+  'dez',
+];
 
 export function CalendarView({
   settings,
@@ -52,7 +66,7 @@ export function CalendarView({
 
   return (
     <div className="space-y-4">
-      <section className="luach-card p-4 sm:p-5">
+      <section className="luach-card p-3.5 sm:p-5">
         {/* Cabeçalho do mês */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -108,14 +122,14 @@ export function CalendarView({
         </div>
 
         {/* Legenda */}
-        <div className="mt-4 flex flex-wrap gap-3 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+        <div className="mt-3.5 flex flex-wrap gap-3 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: 'var(--color-primary)' }} />
             Shabat / Yom Tov
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: 'var(--color-accent)' }} />
-            Data Chabad (Yom dePagra)
+            Data Chabad / Feriado
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: 'var(--color-success)' }} />
@@ -123,7 +137,7 @@ export function CalendarView({
           </span>
         </div>
 
-        {/* Dias da semana */}
+        {/* Grade Mensal com data judaica explícita em destaque */}
         <div className="mt-4 grid grid-cols-7 gap-1 sm:gap-2">
           {WEEKDAY_HEADERS.map((wd, i) => (
             <div
@@ -137,25 +151,36 @@ export function CalendarView({
             </div>
           ))}
 
-          {/* Células */}
           {calendar.days.map((cell) => {
             const isToday = cell.isoDate === todayIso;
             const isSelected = cell.isoDate === selectedIso;
+            const cellCivilMonthIdx = Number(cell.isoDate.split('-')[1]) - 1;
+            const shortCivilMonth = SHORT_CIVIL_MONTHS[cellCivilMonthIdx] ?? '';
+
+            const hebrewColor = cell.isYomTov || cell.isFast
+              ? 'var(--color-warning)'
+              : cell.isRoshChodesh
+                ? 'var(--color-success)'
+                : cell.isShabat
+                  ? 'var(--color-primary)'
+                  : 'var(--text-primary)';
 
             return (
               <button
                 key={cell.isoDate}
                 type="button"
                 onClick={() => onSelectDate(cell.isoDate)}
-                className="flex min-h-[76px] flex-col justify-between rounded-xl p-1.5 text-left transition-all hover:opacity-95 sm:min-h-[96px] sm:p-2"
+                className="flex min-h-[86px] flex-col justify-between rounded-xl p-1.5 text-left transition-all hover:opacity-95 sm:min-h-[108px] sm:p-2"
                 style={{
                   backgroundColor: isSelected
                     ? 'var(--color-primary-soft)'
-                    : cell.isYomTov
+                    : isToday
                       ? 'var(--color-accent-soft)'
-                      : cell.isShabat
-                        ? 'var(--bg-surface)'
-                        : 'var(--bg-surface-elevated)',
+                      : cell.isYomTov
+                        ? 'var(--color-accent-soft)'
+                        : cell.isShabat
+                          ? 'var(--bg-surface)'
+                          : 'var(--bg-surface-elevated)',
                   border: isToday
                     ? '2px solid var(--color-accent)'
                     : isSelected
@@ -164,39 +189,52 @@ export function CalendarView({
                   opacity: cell.isCurrentMonth ? 1 : 0.42,
                 }}
               >
-                <div className="flex items-start justify-between gap-1">
+                {/* Topo: data civil discreta + gematria hebraica */}
+                <div className="flex w-full items-baseline justify-between gap-0.5">
                   <span
-                    className="tabular-nums text-xs font-bold sm:text-sm"
-                    style={{
-                      color: isToday
-                        ? 'var(--color-warning)'
-                        : cell.isShabat
-                          ? 'var(--color-primary)'
-                          : 'var(--text-primary)',
-                    }}
+                    className="tabular-nums text-[11px] font-medium leading-none"
+                    style={{ color: 'var(--text-secondary)' }}
                   >
                     {cell.gregorianDay}
+                    <span className="ml-0.5 hidden text-[10px] sm:inline" style={{ color: 'var(--text-muted)' }}>
+                      {shortCivilMonth}
+                    </span>
                   </span>
                   <span
-                    className="font-hebrew-sans text-[11px] font-medium sm:text-xs"
-                    style={{ color: 'var(--color-primary)' }}
+                    className="font-hebrew-sans text-[10px] leading-none"
+                    style={{ color: 'var(--text-muted)' }}
                   >
                     {cell.hebrewDayGematriaHe}
                   </span>
                 </div>
 
-                <div className="mt-1 space-y-0.5 overflow-hidden">
-                  {cell.hebrewDay === 1 && (
-                    <div
-                      className="truncate text-[10px] font-semibold"
-                      style={{ color: 'var(--color-success)' }}
-                    >
-                      {cell.hebrewMonthPt}
-                    </div>
-                  )}
+                {/* Centro em destaque: dia + mês hebraico explícitos */}
+                <div className="my-1 flex flex-col items-center text-center leading-tight">
+                  <span
+                    className="tabular-nums text-base font-bold leading-none sm:text-lg"
+                    style={{ color: hebrewColor }}
+                  >
+                    {cell.hebrewDay}
+                  </span>
+                  <span
+                    className="mt-0.5 max-w-full truncate text-[10px] font-semibold sm:text-[11px]"
+                    style={{
+                      color: cell.isRoshChodesh
+                        ? 'var(--color-success)'
+                        : cell.isYomTov || cell.isFast
+                          ? 'var(--color-warning)'
+                          : 'var(--text-secondary)',
+                    }}
+                  >
+                    {cell.hebrewMonthPt}
+                  </span>
+                </div>
+
+                {/* Rodapé: Parashá / eventos / pontos compactos */}
+                <div className="w-full space-y-0.5 overflow-hidden">
                   {cell.parashaPt && (
                     <div
-                      className="truncate text-[10px] font-semibold"
+                      className="truncate text-center text-[9px] font-semibold sm:text-[10px]"
                       style={{ color: 'var(--color-primary)' }}
                     >
                       {cell.parashaPt}
@@ -205,7 +243,7 @@ export function CalendarView({
                   {cell.badges.slice(0, 1).map((badge, idx) => (
                     <div
                       key={idx}
-                      className="hidden truncate text-[10px] sm:block"
+                      className="hidden truncate text-center text-[10px] sm:block"
                       style={{
                         color:
                           badge.category === 'chabad'
@@ -218,8 +256,8 @@ export function CalendarView({
                       {badge.labelPt}
                     </div>
                   ))}
-                  {/* Marcadores compactos para telas pequenas */}
-                  <div className="flex items-center gap-1 pt-0.5 sm:hidden">
+                  {/* Marcadores compactos no mobile */}
+                  <div className="flex items-center justify-center gap-1 pt-0.5 sm:hidden">
                     {cell.hasChabadEvent && (
                       <span
                         className="h-1.5 w-1.5 rounded-full"

@@ -25,6 +25,10 @@ import { computeDailyStudies } from './studies/dailyStudies.js';
 export * from './types/index.js';
 export * from './locations/cities.js';
 export { getTodayIsoDate } from './utils/date.js';
+export {
+  getHolidaysForHebrewYear,
+  getHolidaysForHebrewYearWithSettings,
+} from './calendar/holidays.js';
 
 export function getDefaultSettings(): LuachSettings {
   return {

@@ -5,6 +5,7 @@ import {
   getCityById,
   getDailyLuach,
   getDefaultSettings,
+  getHolidaysForHebrewYearWithSettings,
   getMonthlyCalendar,
 } from '../src/index.js';
 import { months } from '@hebcal/core';
@@ -276,5 +277,30 @@ describe('@luach/calendar-core — Validação Haláchica e Técnica', () => {
     // Data bem antiga também não deve lançar exceção
     const luach1900 = getDailyLuach('1900-01-01', spSettings);
     expect(luach1900.hebrew.year).toBe(5660);
+  });
+
+  it('gera lista anual completa de feriados (Israel vs Diáspora, ano bissexto e datas Chabad)', () => {
+    // 5787 é ano bissexto -> tem Purim Katan
+    const br5787 = getHolidaysForHebrewYearWithSettings(5787, spSettings);
+    const il5787 = getHolidaysForHebrewYearWithSettings(5787, jerusalemSettings);
+
+    expect(br5787.isLeapYear).toBe(true);
+    expect(br5787.items.some((i) => i.id === 'purim-katan-5787')).toBe(true);
+    expect(br5787.items.some((i) => i.id === 'simchat-5787')).toBe(true);
+    expect(il5787.items.some((i) => i.id === 'shmini-simchat-5787')).toBe(true);
+    expect(il5787.items.some((i) => i.id === 'simchat-5787')).toBe(false);
+
+    // Pesach: 8 dias na Diáspora (15-22 Nissan), 7 dias em Israel (15-21 Nissan)
+    const brPesach = br5787.items.find((i) => i.id === 'pesach-5787')!;
+    const ilPesach = il5787.items.find((i) => i.id === 'pesach-5787')!;
+    expect(brPesach.hebrewRangePt).toContain('15–22 de Nissan');
+    expect(ilPesach.hebrewRangePt).toContain('15–21 de Nissan');
+
+    // Inclui datas Chabad e Rosh Chodesh, ordenado cronologicamente
+    expect(br5787.items.some((i) => i.category === 'chabad' && i.titlePt.includes('Yud-Tet Kislev'))).toBe(true);
+    expect(br5787.items.some((i) => i.category === 'roshChodesh')).toBe(true);
+    for (let i = 1; i < br5787.items.length; i++) {
+      expect(br5787.items[i].startIsoDate >= br5787.items[i - 1].startIsoDate).toBe(true);
+    }
   });
 });

@@ -244,3 +244,28 @@ export interface DateConversionResult {
   parashaPt: string | null;
   parashaHe: string | null;
 }
+
+export type HolidayFilterCategory = 'yomTov' | 'minorHoliday' | 'fast' | 'roshChodesh' | 'chabad';
+
+export interface YearlyHolidayItem {
+  id: string;
+  category: HolidayFilterCategory;
+  titlePt: string;
+  titleHe: string;
+  descriptionPt?: string;
+  startIsoDate: string; // YYYY-MM-DD (primeiro dia civil do feriado)
+  endIsoDate: string; // YYYY-MM-DD (último dia civil)
+  startsPreviousEvening: boolean; // true para feriados que iniciam ao pôr do sol da véspera
+  gregorianRangePt: string; // ex.: "22–29 de abr de 2027" ou "15 de mar de 2027"
+  hebrewRangePt: string; // ex.: "15–22 de Nissan de 5787"
+  hebrewRangeHe: string;
+  isMultiDay: boolean;
+}
+
+export interface YearlyHolidaysResult {
+  hebrewYear: number;
+  isLeapYear: boolean;
+  effectiveInIsrael: boolean;
+  gregorianSpanPt: string; // ex.: "2026–2027"
+  items: YearlyHolidayItem[];
+}
