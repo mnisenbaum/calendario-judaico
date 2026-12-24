@@ -189,6 +189,32 @@ export interface DailyStudyItem {
   }>;
 }
 
+export type MoonPhaseId =
+  | 'new'
+  | 'waxingCrescent'
+  | 'firstQuarter'
+  | 'waxingGibbous'
+  | 'full'
+  | 'waningGibbous'
+  | 'lastQuarter'
+  | 'waningCrescent';
+
+export interface MoonPhaseInfo {
+  phase: MoonPhaseId;
+  /** Fração do ciclo lunar [0..1): 0 = Lua Nova, 0.25 = Quarto Crescente, 0.5 = Lua Cheia, 0.75 = Quarto Minguante */
+  phaseAngle: number;
+  /** Percentual iluminado do disco lunar (0..100) */
+  illuminationPct: number;
+  /** Idade aproximada da lua em dias (0..29.53) */
+  lunarAgeDays: number;
+  labelPt: string;
+  labelHe: string;
+  /** Verdadeiro quando uma das 4 fases principais ocorre nesta data civil */
+  isMajorPhase: boolean;
+  majorPhaseId: 'new' | 'firstQuarter' | 'full' | 'lastQuarter' | null;
+  majorPhaseLabelPt: string | null;
+}
+
 export interface DailyLuach {
   version: '1';
   gregorian: GregorianDateInfo;
@@ -198,6 +224,7 @@ export interface DailyLuach {
   location: LocationConfig;
   opinionUsed: ZmanimOpinion;
   candleLightingMinsUsed: number;
+  moon: MoonPhaseInfo;
   shabat: ShabbatOrYomTovWindow;
   events: SpecialEventItem[];
   liturgical: LiturgicalNotices;
@@ -221,6 +248,7 @@ export interface MonthlyDayCell {
   isFast: boolean;
   hasChabadEvent: boolean;
   parashaPt: string | null;
+  moon: MoonPhaseInfo;
   badges: Array<{
     labelPt: string;
     category: SpecialEventItem['category'];

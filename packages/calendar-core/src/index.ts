@@ -21,10 +21,12 @@ import { calculateZmanimForDate } from './zmanim/calculator.js';
 import { getEventsForDate } from './calendar/events.js';
 import { computeLiturgicalNotices } from './chabad/liturgy.js';
 import { computeDailyStudies } from './studies/dailyStudies.js';
+import { computeMoonPhase } from './calendar/moon.js';
 
 export * from './types/index.js';
 export * from './locations/cities.js';
 export { getTodayIsoDate } from './utils/date.js';
+export { computeMoonPhase } from './calendar/moon.js';
 export {
   getHolidaysForHebrewYear,
   getHolidaysForHebrewYearWithSettings,
@@ -166,6 +168,7 @@ export function getDailyLuach(isoDate: string, settings: LuachSettings): DailyLu
   const liturgical = computeLiturgicalNotices(hd, isoDate, tz, effectiveInIsrael);
   const studies = computeDailyStudies(hd, isoDate, effectiveInIsrael);
   const shabat = computeShabbatWindow(isoDate, hd, settings, effectiveInIsrael);
+  const moon = computeMoonPhase(isoDate, tz);
 
   const candleLightingMinsUsed =
     settings.customCandleLightingMins ?? settings.location.defaultCandleLightingMins;
@@ -179,6 +182,7 @@ export function getDailyLuach(isoDate: string, settings: LuachSettings): DailyLu
     location: settings.location,
     opinionUsed: settings.zmanimOpinion,
     candleLightingMinsUsed,
+    moon,
     shabat,
     events,
     liturgical,
@@ -224,6 +228,7 @@ export function getMonthlyCalendar(
 
     const events = getEventsForDate(hd, effectiveInIsrael, includeChabad);
     const parasha = dow === 6 ? getParashaForShabbat(hd, effectiveInIsrael) : { pt: null, he: null };
+    const moon = computeMoonPhase(cellIso, settings.location.timezone);
 
     const isYomTov = events.some((e) => e.category === 'yomTov');
     const isRoshChodesh = events.some((e) => e.category === 'roshChodesh');
@@ -250,6 +255,7 @@ export function getMonthlyCalendar(
       isFast,
       hasChabadEvent,
       parashaPt: parasha.pt,
+      moon,
       badges,
     });
   }

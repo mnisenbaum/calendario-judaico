@@ -303,4 +303,20 @@ describe('@luach/calendar-core — Validação Haláchica e Técnica', () => {
       expect(br5787.items[i].startIsoDate >= br5787.items[i - 1].startIsoDate).toBe(true);
     }
   });
+
+  it('calcula fases da lua alinhadas ao ciclo lunar hebraico (Lua Cheia em 14-15 e Lua Nova em Rosh Chodesh)', () => {
+    // 24/12/2026 = 14 de Tevet de 5787 -> Lua Cheia (~99-100%)
+    const fullMoonDay = getDailyLuach('2026-12-24', spSettings);
+    expect(fullMoonDay.moon.illuminationPct).toBeGreaterThanOrEqual(95);
+    expect(fullMoonDay.moon.labelPt).toBe('Lua Cheia');
+
+    // 09/12/2026 = 29 de Kislev de 5787 -> Lua Nova (~0-3%)
+    const newMoonDay = getDailyLuach('2026-12-09', spSettings);
+    expect(newMoonDay.moon.illuminationPct).toBeLessThanOrEqual(5);
+
+    // Em dezembro/2026 devem ocorrer 4 fases principais dentro do mês civil
+    const dec2026 = getMonthlyCalendar(2026, 12, spSettings);
+    const majorPhasesInMonth = dec2026.days.filter((d) => d.isCurrentMonth && d.moon.isMajorPhase);
+    expect(majorPhasesInMonth.length).toBeGreaterThanOrEqual(4);
+  });
 });

@@ -12,6 +12,7 @@ import {
   Sparkles,
   Sun,
 } from 'lucide-react';
+import { MoonPhaseIcon } from '../../components/MoonPhaseIcon';
 
 interface TodayViewProps {
   luach: DailyLuach;
@@ -283,9 +284,22 @@ export function TodayView({
               <span aria-hidden="true">·</span>
               <span>{luach.effectiveInIsrael ? 'Eretz Yisrael' : 'Diáspora'}</span>
             </button>
-            <span style={{ color: 'var(--text-muted)' }}>
-              Minhag Chabad · Tehilat Hashem
-            </span>
+            <div className="flex items-center gap-2">
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium"
+                style={{
+                  backgroundColor: 'var(--bg-primary)',
+                  border: '1px solid var(--border-subtle)',
+                  color: 'var(--text-secondary)',
+                }}
+                title={`${luach.moon.labelPt} (${luach.moon.illuminationPct}% iluminada · dia lunar ${luach.moon.lunarAgeDays})`}
+              >
+                <MoonPhaseIcon phaseAngle={luach.moon.phaseAngle} size={15} title={luach.moon.labelPt} />
+                <span>
+                  {luach.moon.labelPt} · <strong className="tabular-nums">{luach.moon.illuminationPct}%</strong>
+                </span>
+              </span>
+            </div>
           </div>
 
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -620,7 +634,14 @@ export function TodayView({
               {/* Birkat HaLevaná */}
               <div className="luach-card-soft p-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold">Birkat HaLevaná</span>
+                  <div className="flex items-center gap-2">
+                    <MoonPhaseIcon
+                      phaseAngle={luach.moon.phaseAngle}
+                      size={18}
+                      title={luach.moon.labelPt}
+                    />
+                    <span className="font-semibold">Birkat HaLevaná</span>
+                  </div>
                   <span
                     className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                     style={{
@@ -635,6 +656,11 @@ export function TodayView({
                     {liturgical.birkatHaLevana.isActive ? 'Período ativo' : 'Fora do período'}
                   </span>
                 </div>
+                <p className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                  Fase lunar: <strong>{luach.moon.labelPt}</strong> ({luach.moon.illuminationPct}%
+                  iluminada ·{' '}
+                  <span className="font-hebrew-sans">{luach.moon.labelHe}</span>)
+                </p>
                 {liturgical.birkatHaLevana.windowStartFormattedPt &&
                   liturgical.birkatHaLevana.windowEndFormattedPt && (
                     <p className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>

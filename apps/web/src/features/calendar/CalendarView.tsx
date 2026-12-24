@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { getMonthlyCalendar, type LuachSettings } from '@luach/calendar-core';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { MoonPhaseIcon } from '../../components/MoonPhaseIcon';
 
 interface CalendarViewProps {
   settings: LuachSettings;
@@ -135,6 +136,10 @@ export function CalendarView({
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: 'var(--color-success)' }} />
             Rosh Chodesh
           </span>
+          <span className="inline-flex items-center gap-1.5">
+            <MoonPhaseIcon phaseAngle={0.5} size={12} title="Fases da Lua" />
+            Fases principais da Lua
+          </span>
         </div>
 
         {/* Grade Mensal com data judaica explícita em destaque */}
@@ -189,8 +194,8 @@ export function CalendarView({
                   opacity: cell.isCurrentMonth ? 1 : 0.42,
                 }}
               >
-                {/* Topo: data civil discreta + gematria hebraica */}
-                <div className="flex w-full items-baseline justify-between gap-0.5">
+                {/* Topo: data civil discreta + fase principal da lua (quando ocorre) + gematria */}
+                <div className="flex w-full items-center justify-between gap-0.5">
                   <span
                     className="tabular-nums text-[11px] font-medium leading-none"
                     style={{ color: 'var(--text-secondary)' }}
@@ -200,12 +205,29 @@ export function CalendarView({
                       {shortCivilMonth}
                     </span>
                   </span>
-                  <span
-                    className="font-hebrew-sans text-[10px] leading-none"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    {cell.hebrewDayGematriaHe}
-                  </span>
+                  <div className="flex items-center gap-1">
+                    {cell.moon.isMajorPhase && (
+                      <MoonPhaseIcon
+                        phaseAngle={
+                          cell.moon.majorPhaseId === 'new'
+                            ? 0
+                            : cell.moon.majorPhaseId === 'firstQuarter'
+                              ? 0.25
+                              : cell.moon.majorPhaseId === 'full'
+                                ? 0.5
+                                : 0.75
+                        }
+                        size={13}
+                        title={`${cell.moon.majorPhaseLabelPt} (${cell.moon.illuminationPct}%)`}
+                      />
+                    )}
+                    <span
+                      className="font-hebrew-sans text-[10px] leading-none"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {cell.hebrewDayGematriaHe}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Centro em destaque: dia + mês hebraico explícitos */}
@@ -238,6 +260,14 @@ export function CalendarView({
                       style={{ color: 'var(--color-primary)' }}
                     >
                       {cell.parashaPt}
+                    </div>
+                  )}
+                  {cell.moon.isMajorPhase && !cell.parashaPt && cell.badges.length === 0 && (
+                    <div
+                      className="hidden truncate text-center text-[10px] sm:block"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {cell.moon.majorPhaseLabelPt}
                     </div>
                   )}
                   {cell.badges.slice(0, 1).map((badge, idx) => (
